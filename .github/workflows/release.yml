@@ -52,7 +52,8 @@ jobs:
           build-args: |
             VERSION=${{ github.event.release.tag_name }}
             COMMIT=${{ github.sha }}
-          cache-from: type=gha,scope=release
-          cache-to: type=gha,mode=max,scope=release
+          # Build from scratch so each release runs apt-get upgrade against
+          # current Debian packages instead of reusing a cached layer.
+          no-cache: true
           provenance: mode=max
           sbom: true
